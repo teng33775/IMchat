@@ -1,0 +1,11 @@
+.runtime/
+.env
+.env.*
+!.env.example
+node_modules/
+*.exe
+*.log
+*.pid
+*.test
+*.prof
+coverage.out

@@ -1,0 +1,27 @@
+server:
+  host: 127.0.0.1
+  port: 8080
+  mode: debug
+websocket:
+  read_buffer_size: 1024
+  write_buffer_size: 1024
+  handshake_timeout: 10s
+  ping_period: 54s
+  pong_wait: 60s
+  max_message_size: 512
+database:
+  driver: mysql
+  host: 127.0.0.1
+  port: 3306
+  user: root
+  password: ""
+  dbname: chat_db
+  charset: utf8mb4
+redis:
+  host: 127.0.0.1
+  port: 6379
+  password: ""
+  db: 0
+jwt:
+  secret: ""
+  expire: 24h

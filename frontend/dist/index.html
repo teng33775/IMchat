@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IMchat · 本地聊天</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">im</span><span>IMchat</span></div>
+    <div class="status"><span id="health">检查后端…</span><span id="connection" hidden>连接中…</span></div>
+  </header>
+  <main>
+    <section id="auth" class="auth surface">
+      <div class="auth-intro"><span>IMCHAT WEB</span><h1>本地聊天</h1><p>登录 IMchat，测试私聊和聊天室。</p></div>
+      <div class="auth-content">
+        <div class="switch" aria-label="账号操作"><button type="button" id="login-tab" aria-pressed="true">登录</button><button type="button" id="register-tab" aria-pressed="false">注册</button></div>
+        <form id="auth-form" novalidate>
+          <label>用户名<input name="username" required maxlength="50" autocomplete="username" aria-describedby="username-hint"><small id="username-hint" hidden>3–50 个英文字母或数字</small></label>
+          <label id="email-row" hidden>邮箱<input name="email" type="email" maxlength="100" autocomplete="email" disabled></label>
+          <label>密码<input name="password" type="password" required autocomplete="current-password" aria-describedby="password-hint"><small id="password-hint" hidden>8–72 字节。英文字母和数字各占 1 字节。</small></label>
+          <button class="primary" id="auth-submit">登录</button>
+          <p class="feedback" id="auth-error" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+    <section id="workspace" class="workspace surface" hidden aria-label="聊天工作区">
+      <aside class="sidebar">
+        <div class="profile"><span class="avatar" id="initial"></span><div><strong id="username"></strong><small id="user-id"></small></div><button id="logout" class="quiet">退出</button></div>
+        <section><h2>私聊</h2><form id="direct" class="inline"><input name="id" type="number" min="1" step="1" required placeholder="对方的用户 ID" aria-label="对方的用户 ID"><button>打开</button></form><div id="peers" class="nav-list"></div></section>
+        <section><h2>聊天室</h2><form id="join" class="inline"><input name="id" type="number" min="1" step="1" required placeholder="房间 ID" aria-label="房间 ID"><button>加入</button></form><form id="create" class="inline"><input name="name" required maxlength="100" placeholder="新房间名称" aria-label="新房间名称"><button>创建</button></form><div id="rooms" class="nav-list"></div></section>
+        <button class="notice-button" id="notices">未读通知 <span id="notice-count">0</span></button>
+      </aside>
+      <section class="conversation">
+        <header class="conversation-header"><div><p id="channel-type">会话</p><h1 id="channel-title">选择一个会话</h1></div><button class="quiet" id="leave" hidden>退出房间</button></header>
+        <p class="feedback" id="chat-error" role="alert" hidden></p>
+        <div id="stream" class="stream" role="region" aria-label="消息和通知" tabindex="0">
+          <div id="empty" class="empty">输入对方的用户 ID 开始私聊，或创建一个聊天室。</div>
+          <button id="older" class="quiet older" hidden>加载更早的消息</button>
+          <ol id="messages"></ol>
+        </div>
+        <form id="composer" class="composer" hidden>
+          <div id="reply-draft" class="reply-draft" hidden>
+            <span id="reply-summary"></span><button type="button" id="cancel-reply" class="quiet">取消引用</button>
+          </div>
+          <div class="compose-tools">
+            <input type="file" id="pick-image" accept="image/jpeg,image/png" hidden>
+            <button type="button" id="select-image" class="quiet">图片</button>
+            <button type="button" id="record-voice" class="quiet">录音</button>
+            <button type="button" id="cancel-recording" class="quiet" hidden>取消录音</button>
+            <small id="record-time" role="status"></small>
+          </div>
+          <div id="media-draft" class="media-draft" hidden>
+            <div id="draft-preview"></div>
+            <button type="button" id="remove-media" class="quiet">移除附件</button>
+          </div>
+          <div class="compose-row">
+            <textarea name="content" rows="2" maxlength="2000" placeholder="输入消息…" aria-label="消息内容"></textarea>
+            <button class="primary" type="submit">发送</button>
+          </div>
+        </form>
+        <ul id="pending-drafts" class="pending-drafts" aria-label="待发送消息" hidden></ul>
+      </section>
+    </section>
+  </main>
+  <dialog id="media-dialog" aria-labelledby="media-title">
+    <div class="media-dialog-header"><h2 id="media-title">附件</h2><button type="button" id="close-media" class="quiet">关闭</button></div>
+    <div id="media-content"></div>
+    <button type="button" id="reply-at-time" class="quiet" hidden>回复这一刻</button>
+  </dialog>
+  <dialog id="timeline-dialog" aria-labelledby="timeline-title">
+    <div class="media-dialog-header"><h2 id="timeline-title">投递时间线</h2><button type="button" id="close-timeline" class="quiet">关闭</button></div>
+    <ol id="timeline-steps" class="timeline-steps" aria-live="polite"></ol>
+  </dialog>
+</body>
+</html>
